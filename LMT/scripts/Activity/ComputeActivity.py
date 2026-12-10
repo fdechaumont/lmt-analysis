@@ -110,7 +110,7 @@ def plotActivityPerTimebin(meanAndSEM, timeLine, timeBin, nights, night_hours, t
     ax = axes[1]
     ax.title.set_text(f'{title} - female')
     ax.set_xlabel("time")
-    ax.set_ylabel(f"Distance in 10 min ({unit})", fontsize=14)
+    ax.set_ylabel(f"distance in 10 min ({unit})", fontsize=14)
     ax.spines['right'].set_visible(False)
     ax.spines['top'].set_visible(False)
 
@@ -146,7 +146,7 @@ def plotActivityPerTimebin(meanAndSEM, timeLine, timeBin, nights, night_hours, t
     ax = axes[0]
     ax.title.set_text(f'{title} - male')
     ax.set_xlabel("time")
-    ax.set_ylabel(f"Distance in 10 min ({unit})", fontsize=14)
+    ax.set_ylabel(f"distance in 10 min ({unit})", fontsize=14)
     ax.spines['right'].set_visible(False)
     ax.spines['top'].set_visible(False)
 
@@ -164,7 +164,25 @@ def plotActivityPerTimebin(meanAndSEM, timeLine, timeBin, nights, night_hours, t
                             color=getColorGenoTreatment(treatment, genotype),
                             alpha=0.2)
 
-    ax.legend(loc="best")
+    # add legend
+    wtcdPoint = matplotlib.lines.Line2D([0], [0], marker='s', color='w',
+                                        markerfacecolor=getColorGenoTreatment("chow diet", '+/+'), markeredgecolor="black", markeredgewidth=1, markersize=8, alpha=1,
+                                        label='CD.wt')
+    kocdPoint = matplotlib.lines.Line2D([0], [0], marker='s', color='w',
+                                        markerfacecolor=getColorGenoTreatment("chow diet", 'Dp(16)1Yey/+'), markeredgecolor="black", markeredgewidth=1, markersize=8, alpha=1,
+                                        label='CD.Dp(16)1Yey')
+    wthfdPoint = matplotlib.lines.Line2D([0], [0], marker='s', color='w',
+                                         markerfacecolor=getColorGenoTreatment("high fat diet", '+/+'), markeredgecolor="black", markeredgewidth=1, markersize=8, alpha=1,
+                                         label='HFD.wt')
+    kohfdPoint = matplotlib.lines.Line2D([0], [0], marker='s', color='w',
+                                         markerfacecolor=getColorGenoTreatment("high fat diet", 'Dp(16)1Yey/+'), markeredgecolor="black", markeredgewidth=1, markersize=8, alpha=1,
+                                         label='HFD.Dp(16)1Yey')
+
+    positionLegend = (0.9, 0.75) #(0.8, 0.75)
+
+    ax.legend(handles=[wtcdPoint, kocdPoint, wthfdPoint, kohfdPoint], frameon=True, fontsize=14, bbox_to_anchor=positionLegend)
+
+    # ax.legend(loc="best")
     ax.xaxis.set_major_locator(plt.MaxNLocator(10))
     x_ticks = []
     x_labels = []
@@ -179,7 +197,7 @@ def plotActivityPerTimebin(meanAndSEM, timeLine, timeBin, nights, night_hours, t
     plotNightTimeLine(nights, timeBin, ax)
 
     plt.show()
-    fig.savefig(f"{title}.pdf")
+    fig.savefig(f"{title}.pdf", dpi=300)
     fig.savefig(f"{title}.png", dpi=300)
 
 
@@ -243,8 +261,8 @@ if __name__ == '__main__':
                             activity.append(item)
                     meanAndSEM[sex][treatment][genotype][animal] = activity
                     activity_day_night_ics[sex][treatment][genotype][animal] = getDistanceDuringDayAndNight(reorganizedResults[sex][treatment][genotype][animal]["results"], nights, timeBin)
-    with open('activity_day_night_ics.json', 'w') as f:
-        json.dump(activity_day_night_ics, f, indent=4)
+    # with open('activity_day_night_ics.json', 'w') as f:
+    #     json.dump(activity_day_night_ics, f, indent=4)
 
 
     plotActivityPerTimebin(meanAndSEM, timeLine, timeBin, nights, ("07:00", "19:00"), "ICS")
@@ -288,8 +306,8 @@ if __name__ == '__main__':
                             activity.append(item)
                     meanAndSEM[sex][treatment][genotype][animal] = activity
                     activity_day_night_hmgu[sex][treatment][genotype][animal] = getDistanceDuringDayAndNight(reorganizedResults[sex][treatment][genotype][animal]["results"], nights, timeBin)
-    with open('activity_day_night_hmgu.json', 'w') as f:
-        json.dump(activity_day_night_hmgu, f, indent=4)
+    # with open('activity_day_night_hmgu.json', 'w') as f:
+    #     json.dump(activity_day_night_hmgu, f, indent=4)
 
     plotActivityPerTimebin(meanAndSEM, timeLine, timeBin, nights, ("06:00", "18:00"), "HMGU")
 

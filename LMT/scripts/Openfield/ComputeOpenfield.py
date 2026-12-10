@@ -82,12 +82,14 @@ def computeOpenfield(file, centerCageCoordinates, wholeCageCoordinatesWithoutBor
     data['trajectory'][rfid] = trajectory
 
 
-    dt1 = animal.getDistance(tmin=tmin, tmax=tmax)  # compute the total distance traveled in the whole cage
+    dt1 = animal.getDistance(tmin=tmin, tmax=tmax, filter_flickering=True, filter_stop=True)  # compute the total distance traveled in the whole cage
     # get distance per time bin
-    dBin = animal.getDistancePerBin(binFrameSize=1 * oneMinute, minFrame=tmin, maxFrame=tmax)
+    dBin = animal.getDistancePerBin(binFrameSize=1 * oneMinute, minFrame=tmin, maxFrame=tmax, filter_flickering=True, filter_stop=True)
 
     # get distance and time spent in the middle of the cage
-    d1 = animal.getDistanceSpecZone(tmin, tmax, xa=centerCageCoordinates['xa'], xb=centerCageCoordinates['xb'], ya=centerCageCoordinates['ya'],
+    # d1 = animal.getDistanceSpecZone(tmin, tmax, xa=centerCageCoordinates['xa'], xb=centerCageCoordinates['xb'], ya=centerCageCoordinates['ya'],
+    #                                 yb=centerCageCoordinates['yb'])  # compute the distance traveled in the center zone
+    d1 = animal.getDistanceSpecZoneFlickering(tmin, tmax, xa=centerCageCoordinates['xa'], xb=centerCageCoordinates['xb'], ya=centerCageCoordinates['ya'],
                                     yb=centerCageCoordinates['yb'])  # compute the distance traveled in the center zone
     t1 = animal.getCountFramesSpecZone(tmin, tmax, xa=centerCageCoordinates['xa'], xb=centerCageCoordinates['xb'], ya=centerCageCoordinates['ya'],
                                        yb=centerCageCoordinates['yb'])  # compute the time spent in the center zone

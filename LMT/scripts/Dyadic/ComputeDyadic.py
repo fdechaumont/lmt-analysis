@@ -140,7 +140,7 @@ def computeProfilePair(file,  experimentDuration, behaviouralEventListSingle, be
         if COMPUTE_TOTAL_DISTANCE == True:
             if len(animalObject.detectionDictionary)==0:
                 animalObject.loadDetection(start=minT, end=maxT, lightLoad=True)
-            animalData[rfid]["totalDistance"] = animalObject.getDistance(tmin=minT, tmax=maxT) / 100
+            animalData[rfid]["totalDistance"] = animalObject.getDistance(tmin=minT, tmax=maxT, filter_flickering=True, filter_stop=True) / 100
         else:
             animalData[rfid]["totalDistance"] = "totalDistance"
 

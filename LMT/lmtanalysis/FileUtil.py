@@ -433,9 +433,9 @@ behaviouralEventSymetricPairDic = {' TotalLen': ['Contact', 'Oral-oral Contact',
     }
 
 behaviouralEventOneMouseSingle = ["Move isolated", "Stop isolated", "Rear isolated", "Oral-genital Contact", "Train2", "FollowZone", "longChase",
-                                "Approach contact", "Break contact"]
+                                "Social approach", "Approach contact", "Break contact"]
 behaviouralEventOneMouseSocial = ["Contact", "Group2", "Oral-oral Contact", "Oral-genital Contact",
-                            "Side by side Contact", "Side by side Contact, opposite way", "Train2", "FollowZone", "longChase", "Approach contact", "Break contact"]
+                            "Side by side Contact", "Side by side Contact, opposite way", "Train2", "FollowZone", "longChase", "Social approach", "Approach contact", "Break contact"]
 
 categoryList = [' TotalLen', ' Nb', ' MeanDur']
 

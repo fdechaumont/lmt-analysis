@@ -84,6 +84,54 @@ class AnimalToolkit(Animal):
         return timeList
 
 
+    def getDistanceSpecZoneFlickering(self, tmin=0, tmax=None, xa=None, ya=None, xb=None, yb=None):
+        flicker_frames = EventTimeLine(
+            conn= self.conn,
+            eventName= "Flickering",
+            idA= self.baseId
+        ).getDictionary()
+
+        stop_frames = EventTimeLine(
+            conn= self.conn,
+            eventName= "Stop",
+            idA= self.baseId
+        ).getDictionary()
+
+        filters_frames = flicker_frames|stop_frames
+
+        distance = 0
+        skip_next = False
+        for t in range(tmin+1, tmax):
+            if t in filters_frames:
+                if skip_next:
+                    continue
+                skip_next = True
+            else:
+                skip_next = False
+
+            a = self.detectionDictionary.get(t-1)
+            b = self.detectionDictionary.get(t)
+
+            if b is None or a is None:
+                continue
+
+            if (b == None):
+                continue
+
+            if (a.massX<xa or a.massX>xb or a.massY<ya or a.massY>yb or b.massX<xa or b.massX>xb or b.massY<ya or b.massY>yb):
+                #if the animal is not in the zone, then the distance is not computed
+                continue
+
+            if (math.hypot( a.massX - b.massX, a.massY - b.massY )>85.5): #if the distance calculated between two frames is too large, discard
+                continue
+
+            distance += math.hypot( a.massX - b.massX, a.massY - b.massY ) #add the distance to the previously calculated distance
+
+        distance *= self.parameters.scaleFactor #convert the distance in cm
+
+        return distance
+
+
 class AnimalPoolToolkit(AnimalPool):
     """
     Manages an experiment.
