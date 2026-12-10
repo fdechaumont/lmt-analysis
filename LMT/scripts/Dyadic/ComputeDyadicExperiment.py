@@ -104,7 +104,7 @@ def exportReorganizedResultsAsTable(reorganizedResults, typeData):
 
 
 class DyadicExperiment:
-    def __init__(self, file, tStartHabituationPhase=0, durationHabituationPhase=15, tStartSocialPhase=0, durationSocialPhase=25, getTrajectory = False):
+    def __init__(self, file, tStartHabituationPhase=0, durationHabituationPhase=20, tStartSocialPhase=0, durationSocialPhase=30, getTrajectory = False):
         '''
         :param file: path of the experiment file
         :param animalType: the animalType to get animalType's parameters
@@ -241,7 +241,7 @@ class DyadicExperiment:
         extract animals information for metadata
         '''
         self.dataSocial = computeProfilePair(self.file, self.durationSocialPhase, self.behaviouralEventOneMouseSingle,
-                                             self.behaviouralEventOneMouseSocial, self.tStartSocialPhase, getTrajectory=self.getTrajectory)
+                                             self.behaviouralEventOneMouseSocial, startPeriod=self.tStartSocialPhase, getTrajectory=self.getTrajectory)
 
         # extract animals information for metadata
         for animal in self.dataSocial:
@@ -304,13 +304,14 @@ class DyadicExperiment:
 
 
 class DyadicExperimentPool:
-    def __init__(self):
+    def __init__(self, tStartSocialPhase = "after pause"):
         self.dyadicExperiments = []
         self.results = {}
         self.reorganizedResultsPerIndividual = {}
         self.reorganizedResults = {}
         self.sexesList = []
         self.genotypeList = []
+        self.tStartSocialPhase = tStartSocialPhase
 
     def addDyadicExperiment(self, experiment):
         self.dyadicExperiments.append(experiment)
@@ -320,7 +321,7 @@ class DyadicExperimentPool:
         if (files != None):
             for file in files:
                 # create the Dyadic experiment
-                experiment = DyadicExperiment(file)
+                experiment = DyadicExperiment(file, tStartSocialPhase=self.tStartSocialPhase)
                 self.addDyadicExperiment(experiment)
 
 
@@ -550,12 +551,12 @@ if __name__ == '__main__':
     #     dataManip = xp.computeWholeDyadicExperiment()
 
     ## experiment pool test
-    # experimentPool = DyadicExperimentPool()
-    # experimentPool.addDyadicExperimentWithDialog()
-    # experimentPool.setCenterCageCoordinatesExperimentPool(10)
-    # experimentPool.computeDyadicBatch()
-    # experimentPool.organizeResults()
-    # experimentPool.exportReorganizedResultsAsTable("test")
-    # experimentPool.exportReorganizedResultsToJsonFile("test")
+    experimentPool = DyadicExperimentPool()
+    experimentPool.addDyadicExperimentWithDialog()
+    experimentPool.setCenterCageCoordinatesExperimentPool(10)
+    experimentPool.computeDyadicBatch()
+    experimentPool.organizeResults()
+    experimentPool.exportReorganizedResultsAsTable("IP8516_5_fli")
+    experimentPool.exportReorganizedResultsToJsonFile("IP8516_5_fli")
 
 
